@@ -29,17 +29,56 @@ abstract class Item {
 
 ' TODO: add boxes for Book and DVD. What differs between them — a whole class,
 '       or just the value of a loan-period field?
+interface Borrowable {
+  + getLoanPeriod() : int
+  + isOnLoan() : boolean
+}
+class Book {
+  + getLoanPeriod() : int
+}
+class DVD {
+  + getLoanPeriod() : int
+}
 
 ' TODO: reference-only items cannot be borrowed at all. Decide how to say that
 '       in the diagram: a subclass, or an interface (e.g. "Borrowable") that
 '       only some items realize?
+class ReferenceItem {
+}
 
 ' TODO: add Member and Librarian. What do they have in common? Add the common
 '       supertype if you think one is warranted.
+class User {
+  - userName : String
+}
+class Librarian {
+  + addItem(item: Item) : void
+  + waiveFee(member : Member) : void
+}
+class Member {
+  + placeHold(item: Item) : void
+}
 
 ' TODO: add whatever represents a hold, and connect it to the classes that need
 '       to know about it.
+class Hold {
+  - member : Member
+  + getItem : Item
+}
 
 ' TODO: add the arrows between all of your types.
+Item <|-- Book
+Item <|-- DVD
+Item <|-- ReferenceItem
+
+User <|-- Librarian
+User <|-- Member
+
+Borrowable <|.. Book
+Borrowable <|.. DVD
+
+Librarian --> Borrowable : manages
+Member --> Hold : places
+Hold --> Borrowable : for
 
 @enduml
